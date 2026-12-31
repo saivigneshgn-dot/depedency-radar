@@ -1,0 +1,42 @@
+services:
+  database:
+    image: postgres:17
+    environment:
+      POSTGRES_DB: dependencyradar
+      POSTGRES_USER: dependencyradar
+      POSTGRES_PASSWORD: local-workspace
+    volumes:
+      - project-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U dependencyradar -d dependencyradar"]
+      interval: 5s
+      timeout: 3s
+      retries: 15
+  api:
+    build: ./backend
+    environment:
+      DATABASE_URL: postgresql+psycopg://dependencyradar:local-workspace@database:5432/dependencyradar
+      APP_ORIGIN: ${APP_ORIGIN:-http://127.0.0.1:4173}
+      DEV_SHOW_RESET_LINK: ${DEV_SHOW_RESET_LINK:-true}
+      COOKIE_SECURE: ${COOKIE_SECURE:-false}
+      SMTP_HOST: ${SMTP_HOST:-}
+      SMTP_PORT: ${SMTP_PORT:-587}
+      SMTP_FROM: ${SMTP_FROM:-}
+      SMTP_USER: ${SMTP_USER:-}
+      SMTP_PASSWORD: ${SMTP_PASSWORD:-}
+      SMTP_STARTTLS: ${SMTP_STARTTLS:-true}
+    ports:
+      - "127.0.0.1:8000:8000"
+    depends_on:
+      database:
+        condition: service_healthy
+  web:
+    build: ./frontend
+    environment:
+      API_PROXY_TARGET: http://api:8000
+    ports:
+      - "127.0.0.1:4173:4173"
+    depends_on:
+      - api
+volumes:
+  project-data:

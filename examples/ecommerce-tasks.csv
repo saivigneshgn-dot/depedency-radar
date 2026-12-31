@@ -1,0 +1,8 @@
+name,duration,depends_on
+Database design,2,
+Backend API,4,Database design
+Dashboard UI,3,Backend API
+Checkout UI,3,Backend API
+Integration tests,2,Dashboard UI|Checkout UI
+Launch,1,Integration tests
+Help content,2,Database design
