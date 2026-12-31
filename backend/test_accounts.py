@@ -75,6 +75,11 @@ class AccountTests(unittest.TestCase):
             "email": data["email"], "password": data["password"]
         }).status_code, 200)
 
+    @patch.dict(os.environ, {"DEV_SHOW_RESET_LINK": "false", "SMTP_HOST": ""})
+    def test_recovery_without_email_configuration_is_unavailable(self):
+        response = self.client.post("/api/auth/forgot-password", json={"email": "unknown@example.com"})
+        self.assertEqual(response.status_code, 503)
+
     @patch.dict(os.environ, {"DEV_SHOW_RESET_LINK": "false", "SMTP_HOST": "mail.example.com",
                              "SMTP_FROM": "noreply@example.com", "SMTP_USER": "", "SMTP_STARTTLS": "true"})
     @patch("accounts.smtplib.SMTP")

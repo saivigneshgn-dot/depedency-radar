@@ -1,5 +1,7 @@
 # DependencyRadar
 
+[**Open the live app**](https://dependencyradar.vercel.app)
+
 DependencyRadar is a full-stack project planning workspace that maps task dependencies, identifies critical work and simulates how delays affect a schedule. Each account has its own projects and notifications.
 
 [![Verify DependencyRadar](https://github.com/saivigneshgn-dot/depedency-radar/actions/workflows/verify.yml/badge.svg)](https://github.com/saivigneshgn-dot/depedency-radar/actions/workflows/verify.yml)
@@ -33,6 +35,14 @@ DependencyRadar is a full-stack project planning workspace that maps task depend
 
 Screenshots use a synthetic e-commerce project.
 
+## Live deployment
+
+The hosted app runs on Vercel with a FastAPI function and Neon PostgreSQL. Open the live app above and sign up to create a private workspace.
+
+For a separate Vercel deployment, import this repository with the FastAPI preset, connect a PostgreSQL database through the Vercel Marketplace, and set `DATABASE_URL` in the production environment. The included `vercel.json` builds the React interface. Set `APP_ORIGIN` to your public HTTPS origin if using a custom domain.
+
+Password recovery email requires `SMTP_HOST`, `SMTP_PORT`, `SMTP_FROM`, and, if required by your provider, `SMTP_USER` and `SMTP_PASSWORD`. The live app reports recovery as unavailable until email delivery is configured. Keep credentials in Vercel environment variables.
+
 ## Technology
 
 | Area | Technologies |
@@ -44,7 +54,7 @@ Screenshots use a synthetic e-commerce project.
 | Delivery | Docker Compose, GitHub Actions |
 | Tests | Python unittest, FastAPI TestClient |
 
-## Quick start with Docker
+## Local quick start with Docker
 
 Install Docker Desktop or Docker Engine with Compose. From the repository root run
 

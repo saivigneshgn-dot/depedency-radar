@@ -182,6 +182,8 @@ def install_accounts(app, session):
     @app.post("/api/auth/forgot-password")
     def forgot(data: Recovery, request: Request, background: BackgroundTasks, db=Depends(session)):
         throttle(request)
+        if not os.environ.get("SMTP_HOST") and os.environ.get("DEV_SHOW_RESET_LINK", "false").lower() != "true":
+            raise HTTPException(503, "Password recovery is temporarily unavailable. Please contact the workspace administrator.")
         user = db.scalar(select(User).where(User.email == str(data.email).lower()))
         result = {"message": "If the account exists, a reset link will be sent."}
         if user:
